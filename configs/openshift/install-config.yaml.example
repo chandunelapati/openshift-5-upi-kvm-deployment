@@ -1,0 +1,24 @@
+apiVersion: v1
+baseDomain: example.com
+compute:
+- hyperthreading: Enabled
+  name: worker
+  replicas: 0
+controlPlane:
+  hyperthreading: Enabled
+  name: master
+  replicas: 3
+metadata:
+  name: ocp-virt
+networking:
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+platform:
+  none: {}
+fips: false
+pullSecret: '<YOUR_RED_HAT_PULL_SECRET_JSON>'
+sshKey: 'ssh-rsa <YOUR_SSH_PUBLIC_KEY> root@bastion-01.ocp-virt.example.com'

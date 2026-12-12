@@ -1,0 +1,27 @@
+$TTL 1D
+$ORIGIN 50.168.192.in-addr.arpa.
+@       IN SOA  core-dns-01.ocp-virt.example.com. hostmaster.ocp-virt.example.com. (
+                        2026121001 ; serial (YYYYMMDDNN)
+                        7200       ; refresh
+                        3600       ; retry
+                        1209600    ; expire
+                        3600 )     ; minimum
+
+        IN NS   core-dns-01.ocp-virt.example.com.
+
+101     IN PTR  bastion-01.ocp-virt.example.com.
+102     IN PTR  core-dns-01.ocp-virt.example.com.
+103     IN PTR  haproxy-01.ocp-virt.example.com.
+104     IN PTR  haproxy-02.ocp-virt.example.com.
+105     IN PTR  api.ocp-virt.example.com.
+106     IN PTR  ntp-01.ocp-virt.example.com.
+108     IN PTR  ocp-master-01.ocp-virt.example.com.
+109     IN PTR  ocp-master-02.ocp-virt.example.com.
+110     IN PTR  ocp-master-03.ocp-virt.example.com.
+111     IN PTR  ocp-worker-01.ocp-virt.example.com.
+112     IN PTR  ocp-worker-02.ocp-virt.example.com.
+113     IN PTR  ocp-bootstrap.ocp-virt.example.com.
+
+; Day-2 Physical Bare-Metal Workers (Uncomment when scaling out)
+; 114   IN PTR  ocp-worker-03.ocp-virt.example.com.
+; 115   IN PTR  ocp-worker-04.ocp-virt.example.com.

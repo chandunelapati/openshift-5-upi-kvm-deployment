@@ -1,0 +1,22 @@
+apiVersion: trident.netapp.io/v1
+kind: TridentBackendConfig
+metadata:
+  name: netapp-ontap-san-prod
+  namespace: trident
+spec:
+  version: 1
+  storageDriverName: ontap-san
+  backendName: ontap_san_backend_01
+  managementLIF: 192.168.100.51
+  dataLIF: 192.168.101.51
+  svm: svm_fc_ocp
+  sanType: fcp
+  igroupName: openshiftcluster
+  storagePrefix: ocp_virt_
+  credentials:
+    name: netapp-ontap-san-secret
+  storage:
+    - aggregates:
+        - aggr_nvme_ssd_01
+    - aggregates:
+        - aggr_nvme_ssd_02

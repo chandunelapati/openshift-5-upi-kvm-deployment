@@ -1,0 +1,23 @@
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  labels:
+    machineconfiguration.openshift.io/role: worker
+  name: 99-worker-chrony
+spec:
+  config:
+    ignition:
+      version: 3.2.0
+    storage:
+      files:
+      - contents:
+          # Base64 of:
+          # server 192.168.50.106 iburst prefer
+          # driftfile /var/lib/chrony/drift
+          # makestep 1.0 3
+          # rtcsync
+          # logdir /var/log/chrony
+          source: data:text/plain;charset=utf-8;base64,c2VydmVyIDE5Mi4xNjguNTAuMTA2IGlidXJzdCBwcmVmZXIKZHJpZnRmaWxlIC92YXIvbGliL2Nocm9ueS9kcmlmdAptYWtlc3RlcCAxLjAgMwpydGNzeW5jCmxvZ2RpciAvdmFyL2xvZy9jaHJvbnkK
+        mode: 420
+        overwrite: true
+        path: /etc/chrony.conf

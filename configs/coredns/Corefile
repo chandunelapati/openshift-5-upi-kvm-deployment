@@ -1,0 +1,17 @@
+.:53 {
+    forward . 8.8.8.8 1.1.1.1
+    log
+    errors
+}
+
+ocp-virt.example.com:53 {
+    file /data/coredns/db.ocp-virt.example.com
+    log
+    errors
+}
+
+50.168.192.in-addr.arpa:53 {
+    file /data/coredns/db.192.168.50
+    log
+    errors
+}
